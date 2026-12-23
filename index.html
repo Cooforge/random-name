@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tạo Tên Ngẫu Nhiên Việt Nam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="./" class="brand">Tên Việt</a>
+        <div class="topbar-meta" id="source-summary">131 từ gốc (A-Z)</div>
+        <button type="button" id="btn-export-top" class="btn btn-primary" disabled>
+          Xuất file .txt
+        </button>
+      </div>
+    </header>
+
+    <main class="container workspace">
+      <aside class="panel controls-panel" aria-label="Cấu hình tạo tên">
+        <h1 class="page-title">Tạo tên ngẫu nhiên</h1>
+        <p class="page-desc">
+          Ghép tên Việt Nam 2 hoặc 3 chữ không trùng lặp từ file .txt dọc 1 chữ mỗi dòng.
+        </p>
+
+        <div class="control-group">
+          <span class="control-label">Số chữ</span>
+          <div class="segmented" role="group" aria-label="Chọn số chữ">
+            <button type="button" class="seg-btn" data-word-count="2" aria-pressed="false">
+              2 chữ
+            </button>
+            <button type="button" class="seg-btn active" data-word-count="3" aria-pressed="true">
+              3 chữ
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Giới tính</span>
+          <div class="segmented segmented-3" role="group" aria-label="Chọn giới tính">
+            <button type="button" class="seg-btn active" data-gender="all" aria-pressed="true">
+              Tất cả
+            </button>
+            <button type="button" class="seg-btn" data-gender="male" aria-pressed="false">
+              Nam
+            </button>
+            <button type="button" class="seg-btn" data-gender="female" aria-pressed="false">
+              Nữ
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Kiểu ghép</span>
+          <div class="segmented" role="group" aria-label="Chọn kiểu ghép">
+            <button type="button" class="seg-btn active" data-mode="natural" aria-pressed="true">
+              Tự nhiên (Họ + Tên)
+            </button>
+            <button type="button" class="seg-btn" data-mode="free" aria-pressed="false">
+              Tự do từ file
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="surname-input" class="control-label">Họ (không bắt buộc)</label>
+            <button type="button" id="btn-clear-surname" class="link-btn hidden">Xóa</button>
+          </div>
+          <input
+            type="text"
+            id="surname-input"
+            class="text-input"
+            placeholder="Ví dụ: Nguyễn, Trần, Phan..."
+            aria-label="Họ (không bắt buộc)"
+          />
+          <p class="helper-text">Để trống nếu muốn chọn họ ngẫu nhiên.</p>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="speed-range" class="control-label">Tốc độ tạo</label>
+            <span class="mono-value"><span id="speed-value">5</span> tên/s</span>
+          </div>
+          <input
+            type="range"
+            id="speed-range"
+            min="1"
+            max="100"
+            value="5"
+            class="range-input"
+          />
+          <div class="preset-row" aria-label="Mức tốc độ nhanh">
+            <button type="button" class="preset-btn" data-speed="1">1/s</button>
+            <button type="button" class="preset-btn" data-speed="5">5/s</button>
+            <button type="button" class="preset-btn" data-speed="20">20/s</button>
+            <button type="button" class="preset-btn" data-speed="50">50/s</button>
+            <button type="button" class="preset-btn" data-speed="100">100/s</button>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" id="btn-toggle-stream" class="btn btn-primary btn-full">
+            Bắt đầu tạo tự động
+          </button>
+          <button type="button" id="btn-gen-1" class="btn btn-outline-accent btn-full">
+            Tạo 1 tên ngẫu nhiên
+          </button>
+          <div class="batch-row batch-row-2">
+            <button type="button" id="btn-gen-10" class="btn btn-secondary">Tạo 10 tên</button>
+            <button type="button" id="btn-gen-50" class="btn btn-secondary">Tạo 50 tên</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel results-panel" aria-label="Danh sách tên đã tạo">
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <span class="metric-label">Đã tạo</span>
+            <span class="metric-value mono" id="stat-generated">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Tốc độ thực tế</span>
+            <span class="metric-value mono"><span id="stat-rate">0.0</span> tên/s</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Tổ hợp tối đa</span>
+            <span class="metric-value mono" id="stat-max">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Còn lại</span>
+            <span class="metric-value mono" id="stat-remaining">0</span>
+          </div>
+        </div>
+
+        <div id="alert-box" class="alert-box hidden" role="status" aria-live="polite"></div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Tìm trong danh sách tên..."
+            aria-label="Tìm trong danh sách tên"
+          />
+          <div class="toolbar-actions">
+            <button type="button" id="btn-copy-all" class="btn btn-secondary" disabled>
+              Sao chép
+            </button>
+            <button type="button" id="btn-clear-all" class="btn btn-danger-ghost" disabled>
+              Xóa tất cả
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table" aria-label="Bảng tên ngẫu nhiên không trùng lặp">
+            <thead>
+              <tr>
+                <th class="col-index">#</th>
+                <th>Họ và tên</th>
+                <th class="col-gender">Giới tính</th>
+                <th class="col-time">Thời điểm</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+
+          <div id="empty-state" class="empty-state">
+            <p class="empty-title">Chưa có tên nào trong danh sách</p>
+            <p class="empty-desc">
+              Chọn 2 hoặc 3 chữ, giới tính và nhấn <strong>Bắt đầu tạo tự động</strong> hoặc
+              <strong>Tạo 10</strong> để bắt đầu. Mọi tên đều được lọc trùng tự động.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Dữ liệu được xử lý hoàn toàn trên trình duyệt · Không trùng lặp trong danh sách</span>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
